@@ -1,0 +1,8 @@
+apiVersion: routing.example.com/v1
+kind: FeatureBranch
+metadata:
+  name: demo-api-feat-a
+  namespace: default
+spec:
+  service: demo-api
+  branch: feat-a
