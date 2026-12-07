@@ -43,3 +43,11 @@ def build_virtual_service(service, namespace, branches):
         },
         "spec": {"hosts": [service], "http": routes},
     }
+
+
+def branches_for_service(items, service):
+    branches = []
+    for item in items:
+        if service == item["spec"]["service"]:
+            branches.append(item["spec"]["branch"])
+    return sorted(branches)

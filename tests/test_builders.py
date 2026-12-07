@@ -1,4 +1,8 @@
-from feature_router.builders import build_destination_rule, build_virtual_service
+from feature_router.builders import (
+    build_destination_rule,
+    build_virtual_service,
+    branches_for_service,
+)
 
 
 def test_dr_no_branches():
@@ -108,3 +112,43 @@ def test_vs_two_branches():
             }
         ],
     }
+
+
+def test_branches_filters_by_service():
+    items = [
+        {
+            "metadata": {"name": "demo-api-feat-a"},
+            "spec": {"service": "demo-api", "branch": "feat-a"},
+        },
+        {
+            "metadata": {"name": "other-feat-x"},
+            "spec": {"service": "other-api", "branch": "feat-x"},
+        },
+        {
+            "metadata": {"name": "demo-api-feat-b"},
+            "spec": {"service": "demo-api", "branch": "feat-b"},
+        },
+    ]
+    result = branches_for_service(items, "demo-api")
+    assert result == ["feat-a", "feat-b"]
+
+
+def test_branches_sorted():
+    items = [
+        {
+            "metadata": {"name": "demo-api-feat-b"},
+            "spec": {"service": "demo-api", "branch": "feat-b"},
+        },
+        {
+            "metadata": {"name": "demo-api-feat-a"},
+            "spec": {"service": "demo-api", "branch": "feat-a"},
+        },
+    ]
+    result = branches_for_service(items, "demo-api")
+    assert result == ["feat-a", "feat-b"]
+
+
+def test_branches_empty():
+    items = []
+    result = branches_for_service(items, "demo-api")
+    assert result == []
